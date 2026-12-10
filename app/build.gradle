@@ -1,0 +1,80 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.mg4.baslangic'
+
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.mg4.baslangic"
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+
+        // car: android.uid.system (platform imzası gerekir)
+        // sim: AVD'de kurulabilmesi için ayrı, zararsız bir shared user
+        manifestPlaceholders = [sharedUserId: "android.uid.system"]
+    }
+
+    flavorDimensions "env"
+
+    productFlavors {
+        car {
+            dimension "env"
+            applicationId "com.mg4.baslangic"
+            manifestPlaceholders = [sharedUserId: "android.uid.system"]
+        }
+        sim {
+            dimension "env"
+            applicationId "com.mg4.baslangic.sim"
+            versionNameSuffix "-sim"
+            // AVD'nin android.uid.system imzası farklı olduğu için test varyantı
+            // kendi shared user'ını kullanır; sistem UID'si yoktur.
+            manifestPlaceholders = [sharedUserId: "com.mg4.baslangic.sim.shared"]
+        }
+    }
+
+    // MG4 EH32 sistem uygulamaları AOSP platform test key ile imzalı.
+    // sharedUserId=android.uid.system bu imza olmadan kurulamaz.
+    signingConfigs {
+        platform {
+            storeFile file('../tools/platform.p12')
+            storePassword 'android'
+            keyAlias 'platform'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.platform
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.platform
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation libs.androidx.core
+    implementation libs.androidx.recyclerview
+}

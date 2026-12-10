@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MG4 Başlangıç</string>
+    <string name="drawer_title">Uygulamalar</string>
+    <string name="settings">Ayarlar</string>
+    <string name="close">Kapat</string>
+    <string name="hint_back">↑ Geri</string>
+    <string name="hint_drawer">↑ Uygulamalar</string>
+    <string name="loading_apps">Uygulamalar yükleniyor…</string>
+    <string name="no_apps">Uygulama bulunamadı.</string>
+</resources>

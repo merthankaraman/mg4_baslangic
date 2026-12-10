@@ -1,0 +1,4 @@
+// MG4 Başlangıç — üst seviye build dosyası
+plugins {
+    alias(libs.plugins.android.application) apply false
+}
