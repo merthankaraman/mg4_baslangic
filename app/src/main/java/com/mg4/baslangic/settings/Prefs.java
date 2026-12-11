@@ -24,6 +24,7 @@ public final class Prefs {
     private static final String K_LAST_SOURCE = "last_key_source";
     private static final String K_LEARNED = "learned_keys";
     private static final String K_CAPTURE = "key_capture_mode";
+    private static final String K_ONBOARDING_DONE = "onboarding_done";
 
     private Prefs() {
     }
@@ -94,6 +95,14 @@ public final class Prefs {
 
     public static void setCaptureMode(Context context, boolean value) {
         get(context).edit().putBoolean(K_CAPTURE, value).apply();
+    }
+
+    public static boolean onboardingDone(Context context) {
+        return get(context).getBoolean(K_ONBOARDING_DONE, false);
+    }
+
+    public static void setOnboardingDone(Context context, boolean value) {
+        get(context).edit().putBoolean(K_ONBOARDING_DONE, value).apply();
     }
 
     public static void recordLastKey(Context context, int code, boolean longPress, String source) {

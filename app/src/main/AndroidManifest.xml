@@ -64,6 +64,13 @@
             android:theme="@style/Theme.MG4Baslangic" />
 
         <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:resizeableActivity="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.MG4Baslangic" />
+
+        <activity
             android:name=".AppPickerActivity"
             android:exported="false"
             android:resizeableActivity="false"

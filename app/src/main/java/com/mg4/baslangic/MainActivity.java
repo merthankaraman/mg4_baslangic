@@ -63,6 +63,7 @@ public class MainActivity extends Activity implements AppGridAdapter.Listener {
 
     private volatile boolean loading;
     private long lastLoadAt;
+    private boolean onboardingLaunched;
 
     private final Runnable clockTick = new Runnable() {
         @Override
@@ -141,6 +142,12 @@ public class MainActivity extends Activity implements AppGridAdapter.Listener {
         }, "mg4-overlay").start();
 
         EdgeSwipeService.start(this);
+
+        // İlk kurulumda sihirbazı aç (bir kez).
+        if (!Prefs.onboardingDone(this) && !onboardingLaunched) {
+            onboardingLaunched = true;
+            startActivity(new Intent(this, OnboardingActivity.class));
+        }
     }
 
     @Override

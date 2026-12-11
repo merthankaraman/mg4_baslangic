@@ -54,7 +54,7 @@ Erişilebilirlik (accessibility) servisi kullanılmaz. Araçta sistem UID'si + p
 3. SAĞ ALT KÖŞEDEN YUKARI KAYDIRARAK ÇEKMECEYİ TEST ET.
 4. AYARLAR → **YENİ TUŞ ÖĞREN** İLE DİREKSİYON TUŞUNU ATA.
 
-> KURULUM İÇİN HAZIR DOSYA: `dist\MG4_Baslangic_v1.0.0_release.apk`
+> KURULUM İÇİN HAZIR DOSYA: `dist\MG4_Baslangic_v1.1_release.apk`
 > BU APK PLATFORM İMZALIDIR; NORMAL "BİLİNMEYEN KAYNAK" İZNİYLE KURULABİLİR.
 
 ---
@@ -69,6 +69,7 @@ Erişilebilirlik (accessibility) servisi kullanılmaz. Araçta sistem UID'si + p
 | **Direksiyon tuşları** | SAIC `com.saic.keyevent.hardkey.report` broadcast'i dinlenir |
 | **Kısa / uzun basma** | Her tuşa ayrı eylem atanır |
 | **Tuş öğren** | "Yeni tuş öğren" → tuşa bas → kod yakalanır → atama ekranı açılır |
+| **İlk kurulum sihirbazı** | Ne yaptığını anlatır; "kısayol kur" derse hedef + tuş seçimi/kaydı yaptırır |
 | **Do not remap** | Tuş tüketilmez; arama, ses, medya gibi orijinal işlevler aynen çalışır |
 | **Kapat** | Çekmece sağ üstteki **Kapat** ile veya geri tuşuyla kapanır |
 
@@ -76,6 +77,25 @@ Varsayılan:
 
 - **286** (KeyMapper Pro'nun `unknown key 286` dediği telefon / sağ yıldız tuşu) → **uzun basma: uygulama çekmecesi**.
 - Kısa basma boş; telefonun kendi kısa basma davranışı bozulmaz.
+
+---
+
+## İLK KURULUM SİHİRBAZI
+
+Uygulama ilk kez açıldığında otomatik olarak bir kurulum sihirbazı gelir:
+
+1. **Hoş geldiniz** — uygulamanın launcher olmadığını, çekmece / geri / tuş atamayı anlatır.
+2. **Kısayol kurmak ister misiniz?** — Evet / Hayır.
+3. Evet ise **Kısayol neyi açsın?**
+   - Uygulama çekmecesi
+   - Başka bir uygulama → kurulu uygulama listesinden seçim
+4. **Nasıl açılsın?**
+   - **Tuş seç** → listeden tuş + kısa/uzun basma
+   - **Tuş kaydet** → direksiyondaki tuşa bas, otomatik algılansın
+5. **Kurulum tamam** — özet gösterilir; çekmeceye veya Ayarlar'a geçilir.
+
+"Şimdilik geç" derseniz sihirbaz bir daha açılmaz; her şeyi sonradan
+**Ayarlar → Yeni tuş öğren** ile yapabilirsiniz.
 
 ---
 
@@ -327,4 +347,4 @@ Bu normaldir: çekmece ayrı bir Activity'dir, geri/Kapat ile önceki uygulamaya
 - Kenar şeritleri `TYPE_APPLICATION_OVERLAY`; izin AppOps ile otomatik verilir.
 - Çekmece ve ayarlar `ActivityOptions` fullscreen + `resizeableActivity="false"` ile açılır; AVD'nin desktop/freeform modunda küçük pencerede açılmaz.
 - Servis `START_STICKY` + `android:persistent="true"`; açılışta `BootReceiver` başlatır.
-- Uygulama adı `mg4_baslangic`, paket `com.mg4.baslangic`, sürüm `1.0.0`.
+- Uygulama adı `mg4_baslangic`, paket `com.mg4.baslangic`, sürüm `1.1`.

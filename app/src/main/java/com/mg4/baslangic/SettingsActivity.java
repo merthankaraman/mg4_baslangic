@@ -166,7 +166,8 @@ public class SettingsActivity extends Activity {
         title.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         titles.addView(title);
 
-        TextView subtitle = text("MG4 Başlangıç  •  sürüm 1.0.0", 13f, R.color.text_secondary);
+        TextView subtitle = text("MG4 Başlangıç  •  sürüm " + BuildConfig.VERSION_NAME,
+                13f, R.color.text_secondary);
         subtitle.setPadding(0, dp(2), 0, 0);
         titles.addView(subtitle);
 
